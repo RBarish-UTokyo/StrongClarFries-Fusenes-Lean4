@@ -1,0 +1,130 @@
+# formalization.yaml, schema v0.4 (https://github.com/mathlib-initiative/formalization.yaml)
+version: "v0.4"
+
+project:
+  name: "The strong Clar-Fries conjecture and its converse for fusenes, in Lean 4"
+  description: >-
+    A Lean 4 and Mathlib formalization of the strong Clar-Fries conjecture and its converse for
+    fusenes: the graphs of the carbon atoms and carbon-carbon bonds of polycyclic aromatic
+    hydrocarbons, drawn in the plane, 2-connected, with every face other than the outer face a
+    hexagon, every carbon atom having two or three neighbours and every atom with two
+    neighbours lying on the outer face. For every fusene, Lean proves (A) for every maximum
+    Clar set Y and every Kekule structure N in which every hexagonal face of Y is
+    benzene-like, exchanging the single and double bonds within some of the faces of Y turns N
+    into a Fries structure in which Y is still benzene-like (so every maximum Clar set consists
+    of benzene-like hexagonal faces of some Fries structure), and (B) the benzene-like
+    hexagonal faces of every Fries structure include a maximum Clar set (the strong Clar-Fries conjecture, Conjecture 2 of
+    Fowler, Myrvold and Bird, 2012, whose working definition of a benzenoid is exactly a
+    fusene). Fusenes are finite graphs with a rotation system satisfying Euler's formula; Kekule
+    structures are Mathlib perfect matchings. The proofs use only the axioms propext,
+    Classical.choice and Quot.sound.
+  authors:
+    - "Robert D. Barish"
+  license: "Apache-2.0"
+  responsible_maintainers:
+    - "Robert D. Barish"
+
+classification:
+  arxiv: [math.CO, physics.chem-ph]
+  msc2020: ["05C70", "05C10", "05C92", "92E10"]
+
+sources:
+  - title: "Prose proof of the strong Clar-Fries conjecture and its converse for fusenes"
+    authors:
+      - "Robert D. Barish"
+    type: manuscript
+    relationship: formalizes
+    note: >-
+      The Lean proofs of ClarFries.fusene_A and ClarFries.fusene_B are based on a prose
+      proof (by Robert D. Barish), which will appear in a forthcoming manuscript.
+  - title: "Counterexamples to a proposed algorithm for Fries structures of benzenoids"
+    authors:
+      - "P. W. Fowler"
+      - "W. Myrvold"
+      - "W. H. Bird"
+    type: paper
+    location: "Journal of Mathematical Chemistry 50 (2012), 2408-2426"
+    relationship: formalizes
+    note: >-
+      Section 2 (p. 2410) takes as its working definition of a benzenoid a simple planar
+      2-connected graph embedded in the plane, with all internal faces hexagons, all vertices
+      not on the external face of degree 3 and those on it of degree 2 or 3: exactly the
+      structure Fusene of Challenge.lean (a rotation system with Euler's formula standing for
+      the embedding). Section 5 (p. 2423) states Conjecture 1 (for all benzenoids, some perfect
+      matching with F(G) benzenoid hexagons, i.e. hexagons with three double bonds, has C(G)
+      independent ones among them) and Conjecture 2 (every such perfect matching does).
+      ClarFries.fusene_B is Conjecture 2 as stated there, and implies Conjecture 1 whenever a
+      perfect matching exists. ClarFries.fusene_A, the converse, is not in this paper.
+    license: "unknown"
+
+status:
+  scope: >-
+    Proved: ClarFries.fusene_A (the converse of the strong Clar-Fries conjecture) and
+    ClarFries.fusene_B (the strong Clar-Fries conjecture), for every fusene, compared by lake
+    comparator with comparator.json. Fusenes are combinatorial drawings (rotation systems
+    satisfying Euler's formula); that these are exactly the plane drawings is classical and not
+    formalized.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: [propext, Classical.choice, Quot.sound]
+  main_results:
+    - declaration: "ClarFries.fusene_A"
+      file: "ClarFries/Fusene.lean"
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+      comparator_config: "comparator.json"
+    - declaration: "ClarFries.fusene_B"
+      file: "ClarFries/Fusene.lean"
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+      comparator_config: "comparator.json"
+
+automation:
+  methods:
+    - method: agent
+      models: ["claude-fable-5-1", "claude-opus-5-5"]
+      framework: "claude.ai"
+      tool_setup: >-
+        Claude Fable 5.1 and Claude Opus 5.5 (Anthropic) were used, as agents under the direction
+        of the author, for the statement file, the Lean proofs and the documentation. The Lean
+        proofs are based on a prose proof written by the author, who set the task, the target
+        statements and the requirements. Tools: Lean v4.35.0-rc2 and
+        Lake, Mathlib, the toolchain's lake comparator and independent kernels.
+      cost:
+        wall_time: "not tracked"
+        spend_usd: "not tracked"
+        hardware: "cloud container"
+      prompting_notes: "n/a"
+  spend_usd: "not tracked"
+  notes: >-
+    The author directed the work. Challenge.lean states the definitions of
+    ClarFries/Spec.lean verbatim and the two theorems of ClarFries/Fusene.lean.
+
+fidelity:
+  divergences: |-
+    - Fusenes are combinatorial: a finite simple graph with a rotation system (a permutation of the darts) whose faces satisfy Euler's formula |V| + |F| = |E| + 2, with a designated outer face; every other face is a hexagon (six darts with six distinct tails). The graph is 2-connected, every atom has two or three neighbours, and an atom with two neighbours lies on the outer face.
+    - Kekule structures are perfect matchings; a hexagonal face is benzene-like in M when its bonds alternate between bonds of M and bonds not in M; a Fries structure maximizes the number of benzene-like hexagonal faces; a Clar set is a set of hexagonal faces, no two sharing an atom, all benzene-like in one Kekule structure.
+    - Exchanging the single and double bonds within the faces of S is the symmetric difference of the matching with the bonds of those faces (ClarFries.Spec.flip).
+    - The source states its conjectures for benzenoids, by its working definition (Section 2) 2-connected plane graphs with hexagonal internal faces and degree conditions, which is the structure Fusene once a drawing is recorded as a rotation system satisfying Euler's formula; that correspondence, and the deduction of the source's Conjecture 1 from Conjecture 2, are not stated in Lean.
+
+review:
+  status: "author-verified"
+  reviewers:
+    - "Robert D. Barish"
+  notes: >-
+    No claims beyond the verification report for the submitted commit.
+
+alignment:
+  namespace: "ClarFries"
+  statements:
+    - source: "(A) Converse of the strong Clar-Fries conjecture, for fusenes"
+      lean: "ClarFries.fusene_A"
+      module: "Solution"
+      status: proved
+    - source: "(B) The strong Clar-Fries conjecture (Fowler, Myrvold and Bird 2012, Conjecture 2), for fusenes"
+      lean: "ClarFries.fusene_B"
+      module: "Solution"
+      status: proved
+
+acknowledgements: >-
+  Mathlib and the Lean community; the Lean toolchain's lake comparator and independent kernels.
