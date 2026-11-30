@@ -2,9 +2,9 @@
 version: "v0.4"
 
 project:
-  name: "The strong Clar-Fries conjecture and its converse for fusenes, in Lean 4"
+  name: "A proof of the strong Clar-Fries conjecture and its converse for fusenes, in Lean 4"
   description: >-
-    A Lean 4 and Mathlib formalization of the strong Clar-Fries conjecture and its converse for
+    A Lean 4 and Mathlib proof of the strong Clar-Fries conjecture and its converse for
     fusenes: the graphs of the carbon atoms and carbon-carbon bonds of polycyclic aromatic
     hydrocarbons, drawn in the plane, 2-connected, with every face other than the outer face a
     hexagon, every carbon atom having two or three neighbours and every atom with two

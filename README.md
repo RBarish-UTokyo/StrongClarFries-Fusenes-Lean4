@@ -1,10 +1,10 @@
-# The strong Clar–Fries conjecture and its converse for fusenes, in Lean 4
+# A proof of the strong Clar–Fries conjecture and its converse for fusenes, in Lean 4
 
-A Lean 4 and Mathlib formalization of the strong Clar–Fries conjecture and its converse for
-fusenes. A *fusene* is the graph of the carbon atoms and carbon-carbon bonds of a polycyclic
-aromatic hydrocarbon, drawn in the plane: it is 2-connected, every face other than the outer face
-is a hexagon, every carbon atom has two or three neighbours, and an atom with two neighbours
-lies on the outer face (precise definition below). For every fusene, Lean proves:
+A Lean 4 and Mathlib proof of the strong Clar–Fries conjecture and its converse for fusenes. A
+*fusene* is the graph of the carbon atoms and carbon-carbon bonds of a polycyclic aromatic
+hydrocarbon, drawn in the plane: it is 2-connected, every face other than the outer face is a
+hexagon, every carbon atom has two or three neighbours, and an atom with two neighbours lies on the
+outer face (precise definition below). For every fusene, Lean proves:
 
 * **(A) Converse of the strong Clar–Fries conjecture.** For every maximum Clar set `Y` and every
   Kekulé structure `N` in which every hexagonal face of `Y` is benzene-like, exchanging the single
